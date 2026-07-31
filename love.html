@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Girlfriend Day, Moza Aulia! 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary-pink: #ff2a75;
+      --soft-pink: #ffd6e0;
+      --deep-pink: #c70039;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fecfef 100%);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Kelopak Bunga Melayang */
+    .flower-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      background-color: #ff4d6d;
+      border-radius: 15px 0 15px 0;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.1; }
+    }
+
+    /* Main Card Container */
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 30px;
+      padding: 35px 25px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(233, 30, 99, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 10;
+      animation: zoomIn 0.8s ease-out;
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .badge {
+      background: linear-gradient(45deg, #ff2a75, #ff6090);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      display: inline-block;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(255, 42, 117, 0.4);
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      color: var(--deep-pink);
+      font-size: 2.8rem;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* Frame Polaroid Carousel Slider */
+    .polaroid {
+      background: white;
+      padding: 12px 12px 15px 12px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transform: rotate(-2deg);
+      transition: all 0.3s ease;
+      margin: 0 auto 25px auto;
+      max-width: 280px;
+      position: relative;
+    }
+
+    .polaroid-slider {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .polaroid-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      border-radius: 8px;
+    }
+
+    .polaroid-img.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Tombol Navigasi Slide */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--primary-pink);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 5;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .prev-btn { left: 8px; }
+    .next-btn { right: 8px; }
+
+    .polaroid-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: #333;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Indicator Bullets */
+    .dots-container {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #ccc;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--primary-pink);
+      width: 18px;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    /* Quote Generator */
+    .quote-box {
+      background: #fff0f5;
+      padding: 12px;
+      border-radius: 12px;
+      font-style: italic;
+      color: #d81b60;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--primary-pink);
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Interactive Buttons */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: white;
+      color: var(--primary-pink);
+      border: 2px solid var(--primary-pink);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--primary-pink);
+      color: white;
+    }
+
+    /* Message Box */
+    .message-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 105, 180, 0.3);
+      text-align: left;
+      line-height: 1.6;
+      font-size: 0.95rem;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    /* Audio Player Card Direct */
+    .music-card {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      padding: 20px;
+      border-radius: 22px;
+      color: white;
+      box-shadow: 0 10px 20px rgba(255, 42, 117, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .music-card p {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    .lyrics-container {
+      margin-top: 12px;
+      min-height: 45px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lyric-line {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.4s ease;
+    }
+
+    .lyric-line.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reply Form WA */
+    .reply-card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 105, 180, 0.3);
+      margin-bottom: 15px;
+    }
+
+    .reply-card h3 {
+      font-size: 1.1rem;
+      color: var(--deep-pink);
+      margin-bottom: 8px;
+    }
+
+    .reply-card textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #ffb3c1;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      resize: none;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .reply-card textarea:focus {
+      border-color: var(--primary-pink);
+      box-shadow: 0 0 5px rgba(255, 42, 117, 0.3);
+    }
+
+    .send-wa-btn {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+
+    .send-wa-btn:hover {
+      background: #1eb855;
+      transform: scale(1.03);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flower-container" id="flowerContainer"></div>
+
+  <div class="card">
+    <span class="badge">NATIONAL GIRLFRIEND DAY</span>
+    <h1>Happy Girlfriend Day</h1>
+    <div class="subtitle">For My Loved One, <b>Moza Aulia</b> 💖</div>
+
+    <!-- Frame Polaroid Slider Foto -->
+    <div class="polaroid">
+      <div class="polaroid-slider">
+        <button class="nav-btn prev-btn" onclick="moveSlide(-1)">❮</button>
+        <button class="nav-btn next-btn" onclick="moveSlide(1)">❯</button>
+
+        <img src="https://i.ibb.co.com/gbjMnpQK/IMG-20260730-WA0010.jpg" alt="Moza 1" class="polaroid-img active" onerror="fallbackPhoto(this)" />
+        <img src="https://i.ibb.co.com/R4sZxn2n/IMG-20260730-WA0011.jpg" alt="Moza 2" class="polaroid-img" onerror="fallbackPhoto(this)" />
+        <img src="https://i.ibb.co.com/zTYGyrmW/IMG-20260730-WA0012.jpg" alt="Moza 3" class="polaroid-img" onerror="fallbackPhoto(this)" />
+      </div>
+
+      <div class="dots-container" id="dotsContainer"></div>
+      <div class="polaroid-caption" onclick="popLoveEffect(event)" style="cursor:pointer;">My Favorite Person ✨</div>
+    </div>
+
+    <div class="quote-box" id="quoteBox">
+      "Setiap hari bersamamu adalah hari favoritku."
+    </div>
+
+    <div class="btn-group">
+      <button class="action-btn" onclick="nextQuote()">Ganti Alasan Sayang 💌</button>
+      <button class="action-btn" onclick="popLoveEffect(event)">Beri Love 🎉</button>
+    </div>
+
+    <div class="message-box">
+      <p>Halo Moza sayang,</p>
+      <p>Selamat Hari Girlfriend ya! Makasih banyak udah selalu bikin hariku jauh lebih manis dan penuh warna.</p>
+      <p>Semoga kamu selalu bahagia, sehat, dan tahu kalau kamu itu sangat berharga buat aku. I'm so lucky to have you in my life! 💕</p>
+    </div>
+
+    <!-- Player Audio Asli (EdgeOne Direct Audio Link) -->
+    <div class="music-card">
+      <p>🎵 Girl in Red - We Fell in Love in October</p>
+      <audio id="myAudio" controls onplay="popLoveEffect()" ontimeupdate="syncLyrics()" preload="metadata">
+        <source src="https://expensive-lime-2q6egprk.edgeone.dev/" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar lagu.
+      </audio>
+
+      <div class="lyrics-container">
+        <div class="lyric-line" id="lyricText">Tekan Play pada pemutar lagu di atas 🎵</div>
+      </div>
+    </div>
+
+    <!-- Form Kotak Pesan Balasan WhatsApp -->
+    <div class="reply-card">
+      <h3>Kirim Pesan Balasan 💌</h3>
+      <textarea id="userMessage" placeholder="Tulis pesan kamu di sini yaa..."></textarea>
+      <button class="send-wa-btn" onclick="sendToWhatsApp()">
+        <span>💬</span> Kirim Pesan ke WhatsApp
+      </button>
+    </div>
+
+    <footer>Created with ❤️ for Moza Aulia</footer>
+  </div>
+
+  <script>
+    // 1. Generate Falling Petals
+    function createPetals() {
+      const container = document.getElementById('flowerContainer');
+      const petalCount = 25;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const size = Math.random() * 12 + 10;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size}px`;
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${Math.random() * 5 + 5}s`;
+        petal.style.animationDelay = `${Math.random() * 5}s`;
+        const colors = ['#ff2a75', '#ff758c', '#ffb3c1', '#ff8fa3'];
+        petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        container.appendChild(petal);
+      }
+    }
+    createPetals();
+
+    // 2. Carousel Slider Sistem
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.polaroid-img');
+    const dotsContainer = document.getElementById('dotsContainer');
+
+    function initDots() {
+      slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => showSlide(i));
+        dotsContainer.appendChild(dot);
+      });
+    }
+    initDots();
+
+    function showSlide(index) {
+      if (index >= slides.length) slideIndex = 0;
+      else if (index < 0) slideIndex = slides.length - 1;
+      else slideIndex = index;
+
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === slideIndex) slide.classList.add('active');
+      });
+
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, i) => {
+        dot.classList.remove('active');
+        if (i === slideIndex) dot.classList.add('active');
+      });
+    }
+
+    function moveSlide(step) {
+      showSlide(slideIndex + step);
+    }
+
+    function fallbackPhoto(img) {
+      img.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80";
+    }
+
+    // 3. Interactive Quotes
+    const quotes = [
+      "\"Setiap hari bersamamu adalah hari favoritku.\"",
+      "\"Makasih udah jadi alasan aku tersenyum tiap hari.\"",
+      "\"Kamu itu versi terbaik dari semua hal indah di dunia.\"",
+      "\"We fell in love, and I'd choose you over and over again.\"",
+      "\"Dunia jauh lebih manis sejak ada Moza Aulia.\""
+    ];
+    let quoteIndex = 0;
+    function nextQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      document.getElementById('quoteBox').innerText = quotes[quoteIndex];
+    }
+
+    // 4. Confetti Love Blast Effect
+    function popLoveEffect(e) {
+      confetti({
+        particleCount: 45,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff2a75', '#ff758c', '#ffffff']
+      });
+    }
+
+    // 5. Synced Lyrics (Presisi dengan Lagu Girl in Red)
+    const audio = document.getElementById('myAudio');
+    const lyricText = document.getElementById('lyricText');
+
+    const lyricsData = [
+      { time: 0, text: "🎵 We Fell in Love in October - Girl in Red 🎵" },
+      { time: 13.5, text: "Smoking cigarettes on the roof..." },
+      { time: 19.5, text: "You look so pretty and I love this view..." },
+      { time: 26.0, text: "We fell in love in October..." },
+      { time: 32.5, text: "That's why, I love fall..." },
+      { time: 38.5, text: "Looking at the stars..." },
+      { time: 42.5, text: "Admiring from afar..." },
+      { time: 47.5, text: "My girl, my girl, my girl..." },
+      { time: 53.5, text: "You will be my girl..." },
+      { time: 60.5, text: "My girl, my girl, my girl..." },
+      { time: 67.5, text: "You will be my world..." },
+      { time: 73.5, text: "My world, my world, my world..." },
+      { time: 79.5, text: "You will be my girl... 💕" }
+    ];
+
+    function updateLyric(text) {
+      lyricText.classList.remove('active');
+      setTimeout(() => {
+        lyricText.textContent = text;
+        lyricText.classList.add('active');
+      }, 150);
+    }
+
+    function syncLyrics() {
+      const currentTime = audio.currentTime;
+      for (let i = lyricsData.length - 1; i >= 0; i--) {
+        if (currentTime >= lyricsData[i].time) {
+          if (lyricText.textContent !== lyricsData[i].text) {
+            updateLyric(lyricsData[i].text);
+          }
+          break;
+        }
+      }
+    }
+
+    audio.addEventListener('ended', () => {
+      updateLyric("Klik Play untuk memutar lagu kembali ✨");
+    });
+
+    // 6. Kirim WA
+    function sendToWhatsApp() {
+      const message = document.getElementById('userMessage').value.trim();
+      const phoneNumber = "6283140692529";
+
+      if (message === "") {
+        alert("Tulis pesannya dulu yaa sebelum dikirim 💕");
+        return;
+      }
+
+      const encodedMessage = encodeURIComponent("Halo Arda! Ini balasan dari web Girlfriend Day:\n\n\"" + message + "\"");
+      window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    }
+  </script>
+</body>
+</html>
